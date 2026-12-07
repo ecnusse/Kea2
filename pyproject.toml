@@ -1,6 +1,6 @@
 [project]
 name = "Kea2-python"
-version = "1.2.5b2+onlyinnerrtree"
+version = "1.3.0"
 description = "A python library for supporting and customizing automated UI testing for mobile apps"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -15,6 +15,13 @@ authors = [
     { name = "Xixian Liang", email = "xixian@stu.ecnu.edu.cn" }
 ]
 
+[project.optional-dependencies]
+mcp = [
+    "mcp>=2.2.0; python_version >= '3.10'",
+    "aiofiles>=23.0.0; python_version >= '3.10'",
+    "matplotlib>=3.7; python_version >= '3.10'",
+]
+
 [project.scripts]
 kea2 = "kea2.cli:main"
 
@@ -23,6 +30,6 @@ include = ["kea2*"]
 
 [tool.setuptools.package-data]
 kea2 = [
-    "assets/**/*", 
+    "assets/**/*",
     "report/templates/**/*"
 ]

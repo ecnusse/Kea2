@@ -145,26 +145,6 @@ kea2 init
 > This initialization step is always needed if it is your first time to run Kea2. If you have upgraded Kea2, you are also recommended to rerun this step to ensure any potential new configurations of Kea2 would take effect.
 
 
-### Test with an agent (MCP + Skills)
-
-Install MCP dependencies in a Python 3.10+ virtual environment and connect your client using the [MCP setup guide](kea2/mcp/README.md):
-
-```bash
-python -m pip install "kea2-python[mcp]"
-```
-
-Both skills live in the repository's [skills/](skills/) directory: `kea2-test` guides and monitors single-device or multi-device tests; `kea2-result-analysis` analyzes results and produces merged reports.
-
-For Claude Code, send this request to install into the current test project instead of copying files manually. For other clients, use the project-level directory in the [installation guide](docs/result_analysis_skill_en.md), such as `.codex/skills/` for Codex:
-
-```text
-Download the complete skills/kea2-test and skills/kea2-result-analysis directories, including references, from https://github.com/ecnusse/Kea2 and install them into the current test project's .claude/skills/ directory as .claude/skills/kea2-test/ and .claude/skills/kea2-result-analysis/.
-```
-
-Use a branch or release tag containing these skills; before they are merged into the main branch, explicitly request the `mcp_dev` branch. After installation, follow the client's instructions to refresh skills or start a new session. Skill installation and MCP connection setup are separate steps.
-
-Once configured, say “I want to test with Kea2.” The agent asks about devices and parameters, then launches tests and analyzes the results after confirmation. See the [full workflow guide](docs/mcp_extension_en.md).
-
 ## Quick Test
 
 Kea2 connects to and runs on Android devices. We recommend you to do a quick test to ensure that Kea2 is compatible with your devices.
@@ -310,6 +290,28 @@ Kea2 automatically generates a HTML test report after each testing session. You 
 - [Merged test report (multiple runs)](https://ecnusse.github.io/kea2_sample_test_report/) - Summary for multiple runs.
 
 > You can find more details on the test report in [this documentation](docs/test_report_introduction.md).
+
+
+## Agent Skills
+
+Kea2 ships ready-to-use Agent Skills under [skills/](skills/) for Coding Agents (such as Claude Code, Codex, Cursor, and GitHub Copilot) to automate interactive testing, result analysis, and targeted property generation.
+
+| Skill | Directory | Capabilities | MCP Required | Guide |
+| --- | --- | --- | --- | --- |
+| **`kea2-test` & `kea2-result-analysis`** | [skills/kea2-test/](skills/kea2-test/)<br>[skills/kea2-result-analysis/](skills/kea2-result-analysis/) | Interactively configure, launch, and monitor single-device or multi-device tests via Kea2 MCP, then generate sourced single-run or merged analysis reports | Yes (`kea2-python[mcp]`) | [Guide](docs/skill/kea2_test_and_analysis_en.md) / [中文](docs/skill/kea2_test_and_analysis_cn.md) |
+| **`kea2-targeted-exploration`** | [skills/kea2-targeted-exploration/](skills/kea2-targeted-exploration/) | Explore a user-specified Android app feature online, generate a standalone Kea2 re-entry property, and reuse verified paths via a per-app semantic navigation graph to accelerate future explorations | No (ADB + `uiautomator2`) | [Guide](docs/skill/kea2_targeted_exploration_en.md) / [中文](docs/skill/kea2_targeted_exploration_cn.md) |
+
+### Quick Setup
+
+- **For MCP-based skills (`kea2-test` & `kea2-result-analysis`)**: install optional MCP dependencies in a Python 3.10+ environment and connect your client using the [MCP setup guide](kea2/mcp/README.md):
+  ```bash
+  python -m pip install "kea2-python[mcp]"
+  ```
+- **Install skills into your test project** (example for Claude Code; for Codex use `.codex/skills/`, Cursor `.cursor/skills/`, VS Code Copilot `.github/skills/`):
+  ```text
+  Download the complete skills/kea2-test, skills/kea2-result-analysis, and skills/kea2-targeted-exploration directories (including references and scripts) from https://github.com/ecnusse/Kea2 and install them into the current test project's .claude/skills/ directory.
+  ```
+  After installation, refresh skills or start a new session. You can then say “I want to test with Kea2” to run/analyze tests, or “Feature X hasn't been tested much — generate a property for it” to run targeted exploration. See each skill's guide under [docs/skill/](docs/skill/) for details.
 
 
 ## :blue_book: User Manual (用户手册)

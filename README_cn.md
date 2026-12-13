@@ -146,26 +146,6 @@ kea2 init
 > 如果是首次运行Kea2，此步骤必需。升级后也建议重新执行此步骤，以确保新配置生效。
 
 
-### 使用 Agent 测试（MCP + Skills）
-
-在 Python 3.10+ 的虚拟环境中安装 MCP 依赖，并按 [MCP 配置说明](kea2/mcp/README_cn.md)连接客户端：
-
-```bash
-python -m pip install "kea2-python[mcp]"
-```
-
-两个 Skill 统一维护在仓库根目录的 [skills/](skills/) 下：`kea2-test` 负责交互式启动和跟踪单机/多机测试，`kea2-result-analysis` 负责结果分析与合并报告。
-
-以 Claude Code 为例，在客户端中发送下面这句话即可安装到当前测试项目，无需手动复制文件。其他客户端请使用[安装手册](docs/result_analysis_skill_cn.md)中的项目级目录（例如 Codex 使用 `.codex/skills/`）：
-
-```text
-请从 https://github.com/ecnusse/Kea2 下载 skills/kea2-test 和 skills/kea2-result-analysis 两个完整目录（包含 references），安装到当前测试项目的 .claude/skills/ 目录下，分别保存为 .claude/skills/kea2-test/ 和 .claude/skills/kea2-result-analysis/。
-```
-
-安装来源应选择包含这些 Skill 的分支或发布标签；合入主分支前，请在请求中明确指定 `mcp_dev` 分支。安装后按客户端提示刷新技能或开启新会话。Skill 安装与 MCP 连接配置分别进行。
-
-配置完成后输入“我想用 Kea2 进行测试”，Agent 会询问设备和参数，确认后启动测试并分析结果。详见[全流程使用手册](docs/mcp_extension_cn.md)。
-
 ## 快速测试
 
 Kea2连接并运行于Android设备。建议先做快速测试以确保Kea2与你的设备兼容。
@@ -303,6 +283,28 @@ Kea2会在每次测试结束后自动生成HTML格式的测试报告。你可以
 - [合并测试报告（多次运行）](https://ecnusse.github.io/kea2_sample_test_report/) - 多次运行的汇总。
 
 > 更多测试报告详情请参见[文档](docs/test_report_introduction.md)。
+
+
+## Agent Skills
+
+Kea2 在仓库的 [skills/](skills/) 目录下提供了开箱即用的 Agent Skills，支持 Claude Code、Codex、Cursor、GitHub Copilot 等客户端，用于赋能交互式测试、结果分析与定向性质生成。
+
+| Skill | 目录 | 核心能力 | 是否依赖 MCP | 详细文档 |
+| --- | --- | --- | --- | --- |
+| **`kea2-test` & `kea2-result-analysis`** | [skills/kea2-test/](skills/kea2-test/)<br>[skills/kea2-result-analysis/](skills/kea2-result-analysis/) | 通过 Kea2 MCP 交互式确认参数、启动并跟踪单机/多机测试，自动生成带证据来源的单次或合并分析报告 | 是（`kea2-python[mcp]`） | [中文](docs/skill/kea2_test_and_analysis_cn.md) / [EN](docs/skill/kea2_test_and_analysis_en.md) |
+| **`kea2-targeted-exploration`** | [skills/kea2-targeted-exploration/](skills/kea2-targeted-exploration/) | 根据用户指定的 App 功能在线探索入口、自动生成独立 Kea2 重入性质，并维护语义导航图复用已验证路径以加速后续探索 | 否（ADB + `uiautomator2`） | [中文](docs/skill/kea2_targeted_exploration_cn.md) / [EN](docs/skill/kea2_targeted_exploration_en.md) |
+
+### 快速配置
+
+- **使用基于 MCP 的 Skill（`kea2-test` & `kea2-result-analysis`）**：需在 Python 3.10+ 环境中安装 MCP 依赖，并按 [MCP 配置说明](kea2/mcp/README_cn.md) 连接客户端：
+  ```bash
+  python -m pip install "kea2-python[mcp]"
+  ```
+- **安装 Skill 到当前测试项目**（以 Claude Code 为例；Codex 使用 `.codex/skills/`，Cursor 使用 `.cursor/skills/`，VS Code Copilot 使用 `.github/skills/`）：
+  ```text
+  请从 https://github.com/ecnusse/Kea2 下载 skills/kea2-test、skills/kea2-result-analysis 和 skills/kea2-targeted-exploration 完整目录（包含 references 和 scripts），安装到当前测试项目的 .claude/skills/ 目录下。
+  ```
+  安装完成后按客户端提示刷新技能或开启新会话。随后可直接输入“我想用 Kea2 进行测试”启动并分析测试，或输入“某某功能没怎么测到，帮我生成增强测试的性质”触发定向探索。完整用法见 [docs/skill/](docs/skill/) 下对应文档。
 
 ## :blue_book: User Manual (用户手册)
 

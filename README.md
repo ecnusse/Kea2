@@ -294,12 +294,13 @@ Kea2 automatically generates a HTML test report after each testing session. You 
 
 ## Agent Skills
 
-Kea2 ships ready-to-use Agent Skills under [skills/](skills/) for Coding Agents (such as Claude Code, Codex, Cursor, and GitHub Copilot) to automate interactive testing, result analysis, and targeted property generation.
+Kea2 ships ready-to-use Agent Skills under [skills/](skills/) for Coding Agents (such as Claude Code, Codex, Cursor, and GitHub Copilot) to automate interactive testing, result analysis, targeted property generation, and blacklist/whitelist configuration.
 
 | Skill | Directory | Capabilities | MCP Required | Guide |
 | --- | --- | --- | --- | --- |
 | **`kea2-test` & `kea2-result-analysis`** | [skills/kea2-test/](skills/kea2-test/)<br>[skills/kea2-result-analysis/](skills/kea2-result-analysis/) | Interactively configure, launch, and monitor single-device or multi-device tests via Kea2 MCP, then generate sourced single-run or merged analysis reports | Yes (`kea2-python[mcp]`) | [Guide](docs/skill/kea2_test_and_analysis_en.md) / [中文](docs/skill/kea2_test_and_analysis_cn.md) |
 | **`kea2-targeted-exploration`** | [skills/kea2-targeted-exploration/](skills/kea2-targeted-exploration/) | Explore a user-specified Android app feature online, generate a standalone Kea2 re-entry property, and reuse verified paths via a per-app semantic navigation graph to accelerate future explorations | No (ADB + `uiautomator2`) | [Guide](docs/skill/kea2_targeted_exploration_en.md) / [中文](docs/skill/kea2_targeted_exploration_cn.md) |
+| **`kea2-blacklisting`** | [skills/kea2-blacklisting/](skills/kea2-blacklisting/) | Inspect the currently open Android screen read-only, match user-described widgets, UI regions, or Activities, validate rules offline, and incrementally update `configs/widget.block.py`, `abl.strings`, or `awl.strings` | No (ADB + `uiautomator2`) | [Guide](docs/skill/kea2_blacklisting_en.md) / [中文](docs/skill/kea2_blacklisting_cn.md) |
 
 ### Quick Setup
 
@@ -309,9 +310,9 @@ Kea2 ships ready-to-use Agent Skills under [skills/](skills/) for Coding Agents 
   ```
 - **Install skills into your test project** (example for Claude Code; for Codex use `.codex/skills/`, Cursor `.cursor/skills/`, VS Code Copilot `.github/skills/`):
   ```text
-  Download the complete skills/kea2-test, skills/kea2-result-analysis, and skills/kea2-targeted-exploration directories (including references and scripts) from https://github.com/ecnusse/Kea2 and install them into the current test project's .claude/skills/ directory.
+  Download the complete skills/kea2-test, skills/kea2-result-analysis, skills/kea2-targeted-exploration, and skills/kea2-blacklisting directories (including references and scripts) from https://github.com/ecnusse/Kea2 and install them into the current test project's .claude/skills/ directory.
   ```
-  After installation, refresh skills or start a new session. You can then say “I want to test with Kea2” to run/analyze tests, or “Feature X hasn't been tested much — generate a property for it” to run targeted exploration. See each skill's guide under [docs/skill/](docs/skill/) for details.
+  After installation, refresh skills or start a new session. You can then say “I want to test with Kea2” to run/analyze tests, “Feature X hasn't been tested much — generate a property for it” to run targeted exploration, or “Block this button/region on the current screen” to configure blacklists. See each skill's guide under [docs/skill/](docs/skill/) for details.
 
 
 ## :blue_book: User Manual (用户手册)

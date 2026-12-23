@@ -287,12 +287,13 @@ Kea2会在每次测试结束后自动生成HTML格式的测试报告。你可以
 
 ## Agent Skills
 
-Kea2 在仓库的 [skills/](skills/) 目录下提供了开箱即用的 Agent Skills，支持 Claude Code、Codex、Cursor、GitHub Copilot 等客户端，用于赋能交互式测试、结果分析与定向性质生成。
+Kea2 在仓库的 [skills/](skills/) 目录下提供了开箱即用的 Agent Skills，支持 Claude Code、Codex、Cursor、GitHub Copilot 等客户端，用于赋能交互式测试、结果分析、定向性质生成与黑白名单快速配置。
 
 | Skill | 目录 | 核心能力 | 是否依赖 MCP | 详细文档 |
 | --- | --- | --- | --- | --- |
 | **`kea2-test` & `kea2-result-analysis`** | [skills/kea2-test/](skills/kea2-test/)<br>[skills/kea2-result-analysis/](skills/kea2-result-analysis/) | 通过 Kea2 MCP 交互式确认参数、启动并跟踪单机/多机测试，自动生成带证据来源的单次或合并分析报告 | 是（`kea2-python[mcp]`） | [中文](docs/skill/kea2_test_and_analysis_cn.md) / [EN](docs/skill/kea2_test_and_analysis_en.md) |
 | **`kea2-targeted-exploration`** | [skills/kea2-targeted-exploration/](skills/kea2-targeted-exploration/) | 根据用户指定的 App 功能在线探索入口、自动生成独立 Kea2 重入性质，并维护语义导航图复用已验证路径以加速后续探索 | 否（ADB + `uiautomator2`） | [中文](docs/skill/kea2_targeted_exploration_cn.md) / [EN](docs/skill/kea2_targeted_exploration_en.md) |
+| **`kea2-blacklisting`** | [skills/kea2-blacklisting/](skills/kea2-blacklisting/) | 只读采集设备当前已打开页面，按用户描述自动匹配控件、区域子树或 Activity，离线校验并增量写入 `configs/widget.block.py`、`abl.strings` 或 `awl.strings` | 否（ADB + `uiautomator2`） | [中文](docs/skill/kea2_blacklisting_cn.md) / [EN](docs/skill/kea2_blacklisting_en.md) |
 
 ### 快速配置
 
@@ -302,9 +303,9 @@ Kea2 在仓库的 [skills/](skills/) 目录下提供了开箱即用的 Agent Ski
   ```
 - **安装 Skill 到当前测试项目**（以 Claude Code 为例；Codex 使用 `.codex/skills/`，Cursor 使用 `.cursor/skills/`，VS Code Copilot 使用 `.github/skills/`）：
   ```text
-  请从 https://github.com/ecnusse/Kea2 下载 skills/kea2-test、skills/kea2-result-analysis 和 skills/kea2-targeted-exploration 完整目录（包含 references 和 scripts），安装到当前测试项目的 .claude/skills/ 目录下。
+  请从 https://github.com/ecnusse/Kea2 下载 skills/kea2-test、skills/kea2-result-analysis、skills/kea2-targeted-exploration 和 skills/kea2-blacklisting 完整目录（包含 references 和 scripts），安装到当前测试项目的 .claude/skills/ 目录下。
   ```
-  安装完成后按客户端提示刷新技能或开启新会话。随后可直接输入“我想用 Kea2 进行测试”启动并分析测试，或输入“某某功能没怎么测到，帮我生成增强测试的性质”触发定向探索。完整用法见 [docs/skill/](docs/skill/) 下对应文档。
+  安装完成后按客户端提示刷新技能或开启新会话。随后可直接输入“我想用 Kea2 进行测试”启动并分析测试，输入“某某功能没怎么测到，帮我生成增强测试的性质”触发定向探索，或输入“把当前页面里的某某按钮/区域黑掉”快速配置黑白名单。完整用法见 [docs/skill/](docs/skill/) 下对应文档。
 
 ## :blue_book: User Manual (用户手册)
 
